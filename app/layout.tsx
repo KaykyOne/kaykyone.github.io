@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Inter_Tight, Geist_Mono } from 'next/font/google'
+import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import './globals.css'
@@ -11,16 +11,25 @@ import { business } from '@/lib/site'
 
 const siteUrl = business.url
 
-const inter = Inter({
+const bodyFont = Geist({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
   variable: '--font-body',
 })
 
-const interTight = Inter_Tight({
+const displayFont = Bricolage_Grotesque({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
+  axes: ['opsz'],
   variable: '--font-display',
+})
+
+const italicFont = Instrument_Serif({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  weight: '400',
+  style: 'italic',
+  variable: '--font-italic',
 })
 
 const geistMono = Geist_Mono({
@@ -87,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={cn(inter.variable, interTight.variable, geistMono.variable, 'bg-background scroll-smooth')}
+      className={cn(bodyFont.variable, displayFont.variable, italicFont.variable, geistMono.variable, 'bg-background scroll-smooth')}
       suppressHydrationWarning
     >
       <head>

@@ -11,6 +11,17 @@ export function whatsappHref(message = 'Olá, Kayky! Gostaria de conversar sobre
   return `${business.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
+export const socials = {
+  github: 'https://github.com/kaykyone',
+  linkedin: 'https://linkedin.com/in/kaykyzioti',
+}
+
+export const hiringSteps = [
+  ['Entendimento do objetivo', 'Você apresenta a necessidade, a rotina da empresa e as ferramentas que já utiliza.'],
+  ['Escopo e proposta', 'Definimos entregas, prioridades, dependências, investimento e etapas do projeto.'],
+  ['Formalização', 'A contratação é realizada por pessoa jurídica, com contrato de prestação de serviços e emissão de nota fiscal.'],
+] as const
+
 export const services = [
   {
     slug: 'desenvolvimento-de-sistemas',

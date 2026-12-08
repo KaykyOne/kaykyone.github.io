@@ -7,9 +7,9 @@ export const ClientsMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <section className="bg-surface py-24 sm:py-32">
+      <section className="py-24 sm:py-32">
         <div className="section-shell">
-          <div className="h-[420px] animate-pulse rounded-xl bg-muted" />
+          <div className="h-[560px] animate-pulse rounded-4xl bg-muted" />
         </div>
       </section>
     ),

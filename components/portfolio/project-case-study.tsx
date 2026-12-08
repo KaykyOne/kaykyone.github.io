@@ -1,6 +1,10 @@
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, CheckCircle2, CircleDotDashed, Layers3, Workflow } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, CircleDotDashed, Layers3, Workflow } from "lucide-react"
+import Image from "next/image"
 import { withBasePath } from "@/lib/base-path"
+import { BrowserFrame } from "@/components/ui/browser-frame"
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal"
+import { WhatsappFloatingButton } from "@/components/portfolio/whatsapp-floating-button"
 
 type ProjectSlug = "novuscfc" | "chatzinho"
 
@@ -10,6 +14,8 @@ const projects = {
     name: "NovusCFC",
     category: "Sistema de gestão para autoescolas",
     image: "/novuscfc.png",
+    imageSize: [1906, 909],
+    frameLabel: "thenovustech.com.br",
     introduction:
       "Uma operação que já conhecia a rotina do setor por dentro ganhou uma camada digital feita para acompanhar o ritmo do balcão, da secretaria e da gestão.",
     context:
@@ -27,6 +33,8 @@ const projects = {
     name: "Chatzinho",
     category: "Atendimento inteligente via WhatsApp",
     image: "/chatzinho.png",
+    imageSize: [1914, 907],
+    frameLabel: "chatzinho · painel do bot",
     introduction:
       "Um primeiro atendimento que não deixa uma boa oportunidade esperando — e que entrega ao time o contexto certo para continuar a conversa.",
     context:
@@ -44,6 +52,8 @@ const projects = {
   name: string
   category: string
   image: string
+  imageSize: number[]
+  frameLabel: string
   introduction: string
   context: string
   challenge: string
@@ -53,96 +63,157 @@ const projects = {
   principles: string[]
 }>
 
+const principleIcons = [Workflow, Layers3, CircleDotDashed]
+
 export function ProjectCaseStudy({ slug }: { slug: ProjectSlug }) {
   const project = projects[slug]
+  const next = slug === "novuscfc" ? { href: "/projetos/chatzinho", name: "Chatzinho" } : { href: "/projetos/novuscfc", name: "NovusCFC" }
 
   return (
     <main id="conteudo" tabIndex={-1} className="overflow-hidden bg-background text-foreground">
-      <section className="relative overflow-hidden bg-hero pb-16 pt-28 text-hero-foreground sm:pb-24 sm:pt-36">
-        <div className="absolute -right-32 top-20 size-[34rem] rounded-full bg-secondary/20 blur-[130px]" />
-        <div className="section-shell relative z-10">
-          <Link href="/#projetos" className="mb-12 inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white">
-            <ArrowLeft size={16} />
+      <section className="hero-surface pt-32 sm:pt-40">
+        <div aria-hidden="true" className="hero-grid" style={{ "--grid-x": "50%", "--grid-y": "70%" } as React.CSSProperties} />
+        <div className="section-shell relative flow-root">
+          <Link
+            href="/#projetos"
+            className="rise mb-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-sm text-white/80 transition-colors hover:border-white/40 hover:text-white"
+            style={{ "--d": 0 } as React.CSSProperties}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
             Voltar aos projetos
           </Link>
-          <div className="grid items-end gap-10 lg:grid-cols-[1fr_0.82fr] lg:gap-20">
-            <div className="max-w-3xl">
-              <p className="mb-5 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-secondary">{project.eyebrow}</p>
-              <h1 className="mb-6 text-5xl leading-[0.95] tracking-[-0.045em] sm:text-7xl">{project.name}</h1>
-              <p className="mb-8 max-w-xl text-xl leading-8 text-white/75 sm:text-2xl">{project.category}</p>
-              <p className="max-w-2xl leading-8 text-white/70">{project.introduction}</p>
+
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-20">
+            <div>
+              <p className="rise eyebrow mb-6 text-hero-accent" style={{ "--d": 1 } as React.CSSProperties}>{project.eyebrow}</p>
+              <h1 className="rise text-[3.4rem] leading-[0.95] sm:text-8xl lg:text-[7.5rem]" style={{ "--d": 2 } as React.CSSProperties}>{project.name}</h1>
             </div>
-            <div className="relative mx-auto w-full max-w-md">
-              <div className="absolute -inset-5 rounded-3xl bg-white/10 blur-2xl" />
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-white/10 p-3 shadow-2xl">
-                <img src={withBasePath(project.image)} alt={`Interface do projeto ${project.name}`} className="aspect-[4/3] w-full rounded-xl object-cover" />
-              </div>
+            <div className="rise lg:pb-3" style={{ "--d": 3 } as React.CSSProperties}>
+              <p className="mb-5 font-serif text-2xl font-medium leading-tight tracking-tight text-white sm:text-3xl">{project.category}</p>
+              <p className="max-w-xl leading-8 text-white/75">{project.introduction}</p>
             </div>
+          </div>
+
+          <ul aria-label="Tecnologias" className="rise mt-10 flex flex-wrap gap-2" style={{ "--d": 4 } as React.CSSProperties}>
+            {project.stack.map((item) => (
+              <li key={item} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/85">{item}</li>
+            ))}
+          </ul>
+
+          {/* The screenshot overlaps the next section so the product, not the plum, closes the hero. */}
+          <div className="rise relative z-10 -mb-24 mt-14 sm:-mb-40 sm:mt-20" style={{ "--d": 5 } as React.CSSProperties}>
+            <BrowserFrame label={project.frameLabel} className="mx-auto max-w-5xl">
+              <Image
+                src={withBasePath(project.image)}
+                alt={`Interface do projeto ${project.name}`}
+                width={project.imageSize[0]}
+                height={project.imageSize[1]}
+                priority
+                sizes="(min-width: 1024px) 1024px, 92vw"
+                className="h-auto w-full"
+              />
+            </BrowserFrame>
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
-        <div className="section-shell grid gap-14 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
-          <aside className="lg:sticky lg:top-28 lg:h-fit">
-            <p className="mb-4 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-primary">O ponto de partida</p>
-            <h2 className="text-3xl sm:text-4xl">Um problema que merecia um sistema à altura.</h2>
-          </aside>
-          <div className="space-y-9 text-lg leading-8 text-muted-foreground">
-            <p>{project.context}</p>
-            <div className="border-l-2 border-secondary pl-6 text-foreground sm:text-xl">{project.challenge}</div>
-          </div>
+      <section className="pb-20 pt-40 sm:pb-28 sm:pt-64">
+        <div className="section-shell grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-24">
+          <Reveal className="lg:sticky lg:top-28 lg:h-fit">
+            <div className="mb-8 flex items-center gap-4">
+              <span className="eyebrow text-secondary">01</span>
+              <span className="eyebrow text-muted-foreground">O ponto de partida</span>
+              <span aria-hidden="true" className="ruler flex-1 text-foreground" />
+            </div>
+            <h2 className="text-4xl sm:text-5xl">Um problema que merecia um sistema <span className="accent-serif text-secondary">à altura.</span></h2>
+          </Reveal>
+          <Reveal delay={0.1} className="space-y-10">
+            <p className="text-lg leading-8 text-muted-foreground sm:text-xl sm:leading-9">{project.context}</p>
+            <div className="rounded-3xl border border-border bg-card p-7 sm:p-9">
+              <p className="eyebrow mb-5 text-secondary">O desafio</p>
+              <p className="font-serif text-2xl font-medium leading-[1.25] tracking-[-0.015em] text-foreground sm:text-[1.75rem]">{project.challenge}</p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-surface py-20 sm:py-28">
         <div className="section-shell">
-          <div className="mb-12 flex max-w-2xl flex-col gap-5">
-            <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-primary">A resposta</p>
-            <h2 className="text-4xl sm:text-6xl">Menos fricção. Mais contexto.</h2>
-            <p className="text-lg leading-8 text-muted-foreground">{project.solution}</p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {project.principles.map((principle, index) => (
-              <article key={principle} className="brutal-panel p-7">
-                <span className="mb-9 grid size-11 place-items-center rounded-full bg-primary/10 text-primary">
-                  {index === 0 ? <Workflow size={20} /> : index === 1 ? <Layers3 size={20} /> : <CircleDotDashed size={20} />}
-                </span>
-                <p className="font-serif text-xl">{principle}</p>
-              </article>
-            ))}
-          </div>
+          <Reveal className="mb-12 sm:mb-16">
+            <div className="mb-8 flex items-center gap-4 sm:mb-10">
+              <span className="eyebrow text-secondary">02</span>
+              <span className="eyebrow text-muted-foreground">A resposta</span>
+              <span aria-hidden="true" className="ruler flex-1 text-foreground" />
+            </div>
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+              <h2 className="text-[2.5rem] sm:text-6xl lg:text-[4.25rem]">Menos fricção. Mais <span className="accent-serif text-secondary">contexto.</span></h2>
+              <p className="text-lg leading-8 text-muted-foreground lg:pt-2">{project.solution}</p>
+            </div>
+          </Reveal>
+          <RevealGroup className="grid gap-px overflow-hidden rounded-4xl border border-border bg-border md:grid-cols-3">
+            {project.principles.map((principle, index) => {
+              const Icon = principleIcons[index] ?? CircleDotDashed
+              return (
+                <RevealItem key={principle} className="bg-card p-7 sm:p-9">
+                  <div className="mb-12 flex items-center justify-between">
+                    <span className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <span className="eyebrow text-muted-foreground">Princípio 0{index + 1}</span>
+                  </div>
+                  <h3 className="text-2xl leading-tight">{principle}</h3>
+                </RevealItem>
+              )
+            })}
+          </RevealGroup>
         </div>
       </section>
 
       <section className="py-20 sm:py-28">
-        <div className="section-shell grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-24">
-          <div className="rounded-2xl bg-primary p-8 text-primary-foreground sm:p-12">
-            <p className="mb-7 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-white/65">Direção do projeto</p>
-            <p className="font-serif text-3xl leading-tight sm:text-5xl">“{project.outcome}”</p>
-          </div>
-          <div className="flex flex-col justify-center">
-            <p className="mb-5 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-primary">Tecnologias</p>
-            <div className="mb-10 flex flex-wrap gap-2">
-              {project.stack.map((item) => <span key={item} className="brutal-tag text-primary">{item}</span>)}
+        <div className="section-shell">
+          <Reveal className="hero-surface overflow-hidden rounded-4xl px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
+            <div aria-hidden="true" className="hero-grid" style={{ "--grid-x": "80%", "--grid-y": "20%" } as React.CSSProperties} />
+            <div className="relative grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-end lg:gap-20">
+              <div>
+                <p className="eyebrow mb-8 text-hero-accent">Direção do projeto</p>
+                <p className="font-serif text-3xl font-medium leading-[1.12] tracking-[-0.025em] sm:text-5xl">“{project.outcome}”</p>
+              </div>
+              <div>
+                <p className="eyebrow mb-5 text-white/65">Tecnologias</p>
+                <ul className="mb-10 flex flex-wrap gap-2">
+                  {project.stack.map((item) => (
+                    <li key={item} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/85">{item}</li>
+                  ))}
+                </ul>
+                <Link href="/#contato" className="brutal-button btn-light group min-h-14 justify-between py-2 pl-7 pr-2.5 text-base">
+                  Conversar sobre um projeto
+                  <span className="arrow-badge size-10 bg-[#440c38] text-white group-hover:rotate-45">
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </span>
+                </Link>
+              </div>
             </div>
-            <Link href="/#contato" className="brutal-button btn-primary w-fit">
-              Conversar sobre um projeto
-              <ArrowUpRight size={17} />
-            </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-border bg-surface py-12">
-        <div className="section-shell flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-          <p className="text-sm text-muted-foreground">Quer ver o próximo projeto?</p>
-          <Link href={slug === "novuscfc" ? "/projetos/chatzinho" : "/projetos/novuscfc"} className="inline-flex items-center gap-2 font-medium text-primary hover:text-secondary">
-            {slug === "novuscfc" ? "Conhecer Chatzinho" : "Conhecer NovusCFC"}
-            <ArrowUpRight size={17} />
-          </Link>
-        </div>
+      <section className="border-t border-border">
+        <Link href={next.href} className="group block transition-colors duration-500 hover:bg-surface">
+          <div className="section-shell flex items-center justify-between gap-6 py-12 sm:py-16">
+            <div>
+              <p className="eyebrow mb-4 text-muted-foreground">Quer ver o próximo projeto?</p>
+              <p className="font-serif text-4xl font-semibold tracking-[-0.03em] transition-colors group-hover:text-primary sm:text-7xl">
+                <span className="sr-only">Conhecer </span>{next.name}
+              </p>
+            </div>
+            <span className="arrow-badge size-14 border border-border text-foreground group-hover:rotate-45 group-hover:border-transparent group-hover:bg-primary group-hover:text-primary-foreground sm:size-20">
+              <ArrowUpRight size={26} aria-hidden="true" />
+            </span>
+          </div>
+        </Link>
       </section>
+
+      <WhatsappFloatingButton message={`Olá, Kayky! Vi o projeto ${project.name} e gostaria de conversar sobre um projeto.`} />
     </main>
   )
 }

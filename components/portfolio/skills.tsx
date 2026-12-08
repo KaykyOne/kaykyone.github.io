@@ -1,14 +1,6 @@
-"use client"
-
-import {
-  Database,
-  Layout,
-  Server,
-  Sparkles,
-  Palette,
-  Terminal,
-} from "lucide-react"
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal"
+import { Database, Layout, Palette, Server, Sparkles, Terminal } from "lucide-react"
+import { Reveal } from "@/components/ui/reveal"
+import { SectionHeading } from "@/components/portfolio/section-heading"
 
 const skillCategories = [
   {
@@ -45,38 +37,34 @@ const skillCategories = [
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 sm:py-32">
+    <section id="skills" className="bg-surface py-24 sm:py-32">
       <div className="section-shell">
-        <Reveal className="section-heading">
-          <span className="section-index">Repertório técnico</span>
-          <h2 className="text-4xl sm:text-6xl">Competências técnicas</h2>
-        </Reveal>
+        <SectionHeading
+          index="06"
+          label="Repertório técnico"
+          title={<>Competências <span className="accent-serif text-secondary">técnicas</span></>}
+        />
 
-        <RevealGroup className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
-          {skillCategories.map((category, index) => (
-            <RevealItem
-              key={index}
-              className="brutal-panel group p-6"
-            >
-              <div className="mb-6 flex items-center gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-                  <category.icon size={18} />
-                </span>
-                <h3 className="font-serif text-lg tracking-[-0.02em] text-foreground">
-                  {category.title}
-                </h3>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill) => (
-                  <span key={skill} className="brutal-tag">
-                    {skill}
+        <Reveal>
+          <ul className="grid gap-px overflow-hidden rounded-4xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3">
+            {skillCategories.map((category, index) => (
+              <li key={category.title} className="group bg-card p-7 transition-colors duration-300 hover:bg-background sm:p-9">
+                <div className="mb-10 flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                    <category.icon size={20} aria-hidden="true" />
                   </span>
-                ))}
-              </div>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+                  <span className="eyebrow text-muted-foreground">0{index + 1}</span>
+                </div>
+                <h3 className="mb-5 text-2xl">{category.title}</h3>
+                <ul aria-label={category.title} className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className="brutal-tag">{skill}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   )

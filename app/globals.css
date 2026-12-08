@@ -6,101 +6,113 @@
 :root {
   color-scheme: light;
   /* Single source of truth for corner radius — every rounded-* utility below derives from this. */
-  --radius: 0.75rem;
-  --background: #ffffff;
-  --foreground: #0d0d0d;
-  --surface: #f7f7f7;
+  --radius: 0.875rem;
+  /* Neutrals carry a trace of the brand plum so paper, lines and ink belong to the same family. */
+  --background: #fbf8fa;
+  --foreground: #1a0e17;
+  --surface: #f4eef2;
   --card: #ffffff;
-  --card-foreground: #0d0d0d;
+  --card-foreground: #1a0e17;
   --popover: #ffffff;
-  --popover-foreground: #0d0d0d;
+  --popover-foreground: #1a0e17;
   --primary: #440c38;
   --primary-foreground: #ffffff;
   --secondary: #9c2e75;
   --secondary-foreground: #ffffff;
-  --muted: #f1f1f1;
-  --muted-foreground: #6b6b6b;
+  --muted: #efe8ed;
+  --muted-foreground: #695c66;
   --accent: #9c2e75;
   --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: #ffffff;
-  --border: #e8e8e8;
-  --input: #e8e8e8;
+  --border: #e6dde3;
+  --input: #e6dde3;
   --ring: #440c38;
   --hero: #440c38;
+  --hero-deep: #2a0722;
+  --hero-glow: rgba(224, 116, 190, 0.2);
   --hero-foreground: #ffffff;
-  --hero-accent: #d98fc4;
-  --map-inactive: #e8e8e8;
+  --hero-accent: #f2b3e0;
+  --whatsapp: #25d366;
+  --whatsapp-foreground: #06280f;
+  --map-inactive: #e3d9e0;
   --map-stroke: #ffffff;
   --chart-1: #440c38;
   --chart-2: #9c2e75;
   --chart-3: #b8619a;
   --chart-4: #d49bc0;
   --chart-5: #ecd6e3;
-  --grid-line: #ededed;
-  --shadow-soft: 0 0 55px rgba(0, 0, 0, 0.04);
-  --shadow-card: 0 0 0 0 transparent;
-  --shadow-card-hover: 0 0 0 0 transparent;
-  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.18);
-  --sidebar: #f5f5f5;
-  --sidebar-foreground: #0d0d0d;
+  --grid-line: #ece4e9;
+  --shadow-soft: 0 1px 2px rgba(68, 12, 56, 0.04), 0 12px 40px -12px rgba(68, 12, 56, 0.1);
+  --shadow-card: 0 1px 2px rgba(68, 12, 56, 0.05);
+  --shadow-card-hover: 0 2px 4px rgba(68, 12, 56, 0.05), 0 24px 48px -20px rgba(68, 12, 56, 0.22);
+  --shadow-float: 0 14px 36px -8px rgba(26, 6, 21, 0.38);
+  --aura-core: rgba(214, 96, 176, 0.2);
+  --aura-mid: rgba(156, 46, 117, 0.07);
+  --sidebar: #f4eef2;
+  --sidebar-foreground: #1a0e17;
   --sidebar-primary: #440c38;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f0f0f0;
-  --sidebar-accent-foreground: #0d0d0d;
-  --sidebar-border: #e5e5e5;
+  --sidebar-accent: #efe8ed;
+  --sidebar-accent-foreground: #1a0e17;
+  --sidebar-border: #e6dde3;
   --sidebar-ring: #440c38;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #f2f2f2;
-  --surface: #111111;
-  --card: #161616;
-  --card-foreground: #f2f2f2;
-  --popover: #171717;
-  --popover-foreground: #f2f2f2;
-  --primary: #d98fc4;
-  --primary-foreground: #0a0a0a;
-  --secondary: #b9569a;
-  --secondary-foreground: #f2f2f2;
-  --muted: #1c1c1c;
-  --muted-foreground: #a3a3a3;
-  --accent: #b9569a;
-  --accent-foreground: #0a0a0a;
+  --background: #0d080c;
+  --foreground: #f5eef2;
+  --surface: #120b10;
+  --card: #1a1118;
+  --card-foreground: #f5eef2;
+  --popover: #1a1118;
+  --popover-foreground: #f5eef2;
+  --primary: #e9aed8;
+  --primary-foreground: #1d0918;
+  --secondary: #cf74b3;
+  --secondary-foreground: #1d0918;
+  --muted: #21161e;
+  --muted-foreground: #ac9ea8;
+  --accent: #cf74b3;
+  --accent-foreground: #1d0918;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: #f4f4f4;
-  --border: #242424;
-  --input: #242424;
-  --ring: #d98fc4;
-  --hero: #1a0815;
-  --hero-foreground: #f2f2f2;
-  --map-inactive: #262626;
-  --map-stroke: #171717;
-  --chart-1: #d98fc4;
-  --chart-2: #b9569a;
+  --border: #2c1f28;
+  --input: #2c1f28;
+  --ring: #e9aed8;
+  --hero: #240a1e;
+  --hero-deep: #120510;
+  --hero-glow: rgba(190, 80, 155, 0.18);
+  --hero-foreground: #f5eef2;
+  --map-inactive: #2b1f27;
+  --map-stroke: #1a1118;
+  --chart-1: #e9aed8;
+  --chart-2: #cf74b3;
   --chart-3: #9c2e75;
   --chart-4: #440c38;
   --chart-5: #2a0721;
-  --grid-line: #1c1c1c;
-  --shadow-soft: 0 0 55px rgba(0, 0, 0, 0.3);
+  --grid-line: #1e141b;
+  --shadow-soft: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
   --shadow-card: 0 0 0 0 transparent;
-  --shadow-card-hover: 0 0 0 0 transparent;
-  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
-  --sidebar: #171717;
-  --sidebar-foreground: #f2f2f2;
-  --sidebar-primary: #d98fc4;
-  --sidebar-primary-foreground: #0a0a0a;
-  --sidebar-accent: #1c1c1c;
-  --sidebar-accent-foreground: #f2f2f2;
-  --sidebar-border: #262626;
-  --sidebar-ring: #d98fc4;
+  --shadow-card-hover: 0 24px 48px -20px rgba(0, 0, 0, 0.7);
+  --shadow-float: 0 14px 36px -8px rgba(0, 0, 0, 0.6);
+  --aura-core: rgba(233, 174, 216, 0.13);
+  --aura-mid: rgba(207, 116, 179, 0.05);
+  --sidebar: #1a1118;
+  --sidebar-foreground: #f5eef2;
+  --sidebar-primary: #e9aed8;
+  --sidebar-primary-foreground: #1d0918;
+  --sidebar-accent: #21161e;
+  --sidebar-accent-foreground: #f5eef2;
+  --sidebar-border: #2c1f28;
+  --sidebar-ring: #e9aed8;
 }
 
 @theme inline {
-  --font-sans: var(--font-body);
-  --font-serif: var(--font-display);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), var(--font-body), system-ui, sans-serif;
+  --font-accent: var(--font-italic), ui-serif, Georgia, serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -123,8 +135,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-hero: var(--hero);
+  --color-hero-deep: var(--hero-deep);
   --color-hero-foreground: var(--hero-foreground);
   --color-hero-accent: var(--hero-accent);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -141,6 +156,7 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 16px);
+  --radius-4xl: calc(var(--radius) + 26px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -149,6 +165,9 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Reference curve for reveals and hovers: quick start, long soft landing. */
+  --ease-soft: cubic-bezier(0.2, 0.72, 0.25, 1);
 }
 
 @layer base {
@@ -159,35 +178,46 @@
     @apply bg-background;
     scroll-behavior: smooth;
     font-synthesis-weight: none;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-background text-foreground;
     background-image: none;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
   }
   section {
     @apply relative;
   }
   section[id], h2[id], main[id] {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 6.5rem;
   }
-  a:focus-visible, button:focus-visible, summary:focus-visible {
+  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-    font-weight: 500;
-    letter-spacing: -0.035em;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     line-height: 1.02;
+    text-wrap: balance;
   }
   h3, h4 {
-    letter-spacing: -0.025em;
+    font-weight: 560;
+    letter-spacing: -0.015em;
     line-height: 1.15;
+  }
+  p {
+    text-wrap: pretty;
   }
   button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
     cursor: pointer;
   }
 }
+
+/* ---------- Motion ---------- */
 
 @keyframes fade-in {
   from {
@@ -200,16 +230,270 @@
   }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+@keyframes drift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.75s var(--ease-out-expo) forwards;
+}
+
+/* Staggered entrance for above-the-fold content: set --d on each child. */
+.rise {
+  animation: rise-in 0.8s var(--ease-soft) both;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+
+/* Headline words rising out of their own mask; set --i on the inner span (see <SplitWords />). */
+@keyframes word-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.split-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders and the italic accent so the mask does not clip them. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-word > span {
+  display: inline-block;
+  animation: word-up 0.8s var(--ease-soft) both;
+  animation-delay: calc(80ms + var(--i, 0) * 55ms);
+}
+
+/* Underline that draws in from the left on hover. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.5s var(--ease-soft);
+}
+
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+}
+
+.drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+.drift-slow {
+  animation: drift 9s ease-in-out -3s infinite;
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+}
+
+/* Soft fade at both ends of a marquee row. */
+.marquee-fade {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .rise, .drift, .drift-slow, .marquee-track, .animate-fade-in, .split-word > span {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Signature surfaces ---------- */
+
+/* Deep plum stage used by the hero, the contact panel and the footer. */
+.hero-surface {
+  position: relative;
+  isolation: isolate;
+  color: var(--hero-foreground);
+  background-color: var(--hero);
+  /* One soft light source only; depth comes from the glass panels sitting on top of it. */
+  background-image: radial-gradient(52% 58% at 84% 26%, var(--hero-glow), transparent 70%);
+}
+
+/* Fine film grain so large plum areas never look flat. */
+.hero-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Blueprint grid that fades out from a focal point. */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 72% 78% at var(--grid-x, 74%) var(--grid-y, 34%), #000 12%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 78% at var(--grid-x, 74%) var(--grid-y, 34%), #000 12%, transparent 74%);
+}
+
+/* Same grid on light surfaces (project stages, map). */
+.paper-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* "Sob medida": a measuring-tape tick strip, the recurring brand mark. */
+.ruler {
+  height: 10px;
+  min-width: 2rem;
+  opacity: 0.28;
+  background:
+    linear-gradient(90deg, currentColor 1px, transparent 1px) 0 100% / 40px 10px repeat-x,
+    linear-gradient(90deg, currentColor 1px, transparent 1px) 0 100% / 8px 5px repeat-x;
+}
+
+/* Serif italic used for one emphasised word per headline. */
+.accent-serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-size: 1.06em;
+  line-height: 0.9;
+}
+
+/* ---------- Cursor aura ---------- */
+
+/* Soft plum glow that trails the mouse. Position comes from <CursorAura /> via transform;
+   everything visual lives here. Only shown on devices with a real pointer. */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: none;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-aura {
+    display: block;
+  }
+}
+
+.cursor-aura[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-aura[data-surface="plum"] {
+  --aura-core: rgba(246, 190, 228, 0.2);
+  --aura-mid: rgba(224, 116, 190, 0.1);
+}
+
+.cursor-aura::before {
+  content: "";
+  position: absolute;
+  top: -14rem;
+  left: -14rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle closest-side, var(--aura-core), var(--aura-mid) 42%, transparent 100%);
+  transition: transform 0.6s var(--ease-out-expo), opacity 0.4s ease;
+}
+
+/* Over links and buttons the glow tightens around the pointer. */
+.cursor-aura[data-active="true"]::before {
+  transform: scale(0.7);
+}
+
+.cursor-aura[data-pressed="true"]::before {
+  transform: scale(0.58);
+}
+
+@media print {
+  .cursor-aura {
+    display: none;
+  }
+}
+
+/* ---------- Disclosure (FAQ) ---------- */
+
 details.disclosure {
-  @apply overflow-hidden rounded-2xl border border-border bg-card;
+  @apply overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300;
+}
+
+details.disclosure[open] {
+  @apply border-primary/25;
 }
 
 details.disclosure > summary {
-  @apply flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-base font-medium text-foreground transition-colors duration-300 hover:text-primary;
+  @apply flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-base font-medium text-foreground transition-colors duration-300 hover:text-primary sm:px-6 sm:text-lg;
 }
 
 details.disclosure > summary::-webkit-details-marker {
@@ -218,49 +502,57 @@ details.disclosure > summary::-webkit-details-marker {
 
 details.disclosure > summary::after {
   content: "+";
-  @apply grid size-8 shrink-0 place-items-center rounded-full bg-muted text-foreground transition-colors duration-300;
+  @apply grid size-9 shrink-0 place-items-center rounded-full bg-muted font-mono text-base text-foreground transition-[transform,background-color,color] duration-300;
 }
 
 details.disclosure[open] > summary::after {
   content: "\2212";
+  @apply bg-primary text-primary-foreground;
 }
 
-details.disclosure > div {
-  animation: fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+details.disclosure > div,
+details.disclosure > p {
+  animation: fade-in 0.45s var(--ease-out-expo) both;
 }
 
 ::selection {
-  background-color: color-mix(in srgb, var(--primary) 70%, transparent);
-  color: var(--primary-foreground);
+  background-color: color-mix(in srgb, var(--secondary) 80%, transparent);
+  color: #ffffff;
 }
 
+/* ---------- Utilities ---------- */
+
 @utility section-shell {
-  @apply mx-auto max-w-7xl px-5 sm:px-6 lg:px-8;
+  @apply mx-auto max-w-[82rem] px-5 sm:px-8 lg:px-10;
 }
 
 @utility section-heading {
-  @apply mb-12 flex flex-col items-start gap-5 pt-4 sm:mb-16;
+  @apply mb-12 flex flex-col items-start gap-5 sm:mb-16;
 }
 
-/* Mono eyebrow label ("01.") with a small brand dot — Figma-style section marker. */
+/* Mono eyebrow label with a small brand dot. */
 @utility section-index {
-  @apply inline-flex items-center gap-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  @apply inline-flex items-center gap-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-muted-foreground;
   &::before {
     content: "";
-    @apply size-1.5 rounded-full bg-primary;
+    @apply size-1.5 rounded-full bg-secondary;
   }
 }
 
+@utility eyebrow {
+  @apply font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em];
+}
+
 @utility brutal-panel {
-  @apply rounded-2xl border border-border bg-card transition-[background-color,border-color,transform] duration-300 hover:border-foreground/15;
+  @apply rounded-3xl border border-border bg-card shadow-card transition-[background-color,border-color,transform,box-shadow] duration-300;
+}
+
+@utility panel-hover {
+  @apply hover:-translate-y-1 hover:border-primary/30 hover:shadow-card-hover;
 }
 
 @utility brutal-button {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2.5 text-sm font-medium transition-[background-color,color,border-color,transform] duration-300 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
+  @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-transparent px-6 py-3 text-[0.95rem] font-medium transition-[background-color,color,border-color,transform,box-shadow] duration-300 ease-out active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring;
 }
 
 @utility btn-primary {
@@ -268,15 +560,39 @@ details.disclosure > div {
 }
 
 @utility btn-ghost {
-  @apply border-border bg-transparent text-foreground hover:bg-muted;
+  @apply border-border bg-transparent text-foreground hover:border-foreground/30 hover:bg-muted;
 }
 
 @utility btn-soft {
   @apply bg-primary/10 text-primary hover:bg-primary/15;
 }
 
+@utility btn-light {
+  @apply bg-white text-[#1a0e17] hover:bg-[#f7e9f2];
+}
+
+@utility btn-outline-light {
+  @apply border-white/25 bg-white/[0.07] text-white backdrop-blur-md backdrop-saturate-150 hover:border-white/50 hover:bg-white/15;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Frosted glass panel for anything sitting on the plum stage or over a photo. */
+@utility glass {
+  @apply border border-white/15 bg-white/[0.08] backdrop-blur-xl backdrop-saturate-150;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 40px -20px rgba(10, 2, 8, 0.55);
+}
+
+@utility btn-whatsapp {
+  @apply bg-whatsapp text-whatsapp-foreground hover:shadow-[0_10px_30px_-8px_rgba(37,211,102,0.65)] hover:brightness-105;
+}
+
+/* Circular arrow badge that sits at the end of a button or card. */
+@utility arrow-badge {
+  @apply grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-300 ease-out;
+}
+
 @utility brutal-tag {
-  @apply inline-flex items-center rounded-full bg-muted px-3 py-1 text-xs font-medium text-foreground/70;
+  @apply inline-flex items-center rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-foreground/75;
 }
 
 @utility tab-pill {

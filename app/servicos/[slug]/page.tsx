@@ -2,7 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { business, services, whatsappHref } from '@/lib/site'
+import { business, hiringSteps, services, whatsappHref } from '@/lib/site'
+import { serviceProjects } from '@/lib/service-projects'
+import { SectionHeading } from '@/components/portfolio/section-heading'
+import { Reveal, RevealGroup, RevealItem } from '@/components/ui/reveal'
+import { WhatsappIcon } from '@/components/ui/whatsapp-icon'
 import { Header } from '@/components/portfolio/header'
 import { Footer } from '@/components/portfolio/footer'
 import { ServiceProjectExamples } from '@/components/portfolio/service-project-examples'
@@ -35,6 +39,8 @@ export default async function ServicePage({ params }: PageProps) {
   const service = services.find((item) => item.slug === slug)
   if (!service) notFound()
   const url = `${business.url}/servicos/${slug}`
+  const quoteHref = whatsappHref(`Olá, Kayky! Gostaria de um orçamento para ${service.shortTitle.toLowerCase()}.`)
+  const examplesCount = serviceProjects[service.slug]?.length ?? 0
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -50,66 +56,167 @@ export default async function ServicePage({ params }: PageProps) {
       <Header />
       <main id="conteudo" tabIndex={-1} className="bg-background text-foreground">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
-        <section className="bg-hero pb-16 pt-32 text-hero-foreground sm:pb-24 sm:pt-40">
-          <div className="section-shell">
-            <Link href="/#servicos" className="mb-10 inline-flex items-center gap-2 text-sm text-white/75 hover:text-white"><ArrowLeft size={16} aria-hidden="true" /> Todos os serviços</Link>
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.12em] text-hero-accent">{business.name} · Desenvolvimento para empresas</p>
-            <h1 className="mb-7 max-w-4xl text-4xl leading-tight tracking-tight sm:text-6xl lg:text-7xl">{service.title}</h1>
-            <p className="mb-8 max-w-2xl text-lg leading-8 text-white/80 sm:text-xl">{service.summary}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href={whatsappHref(`Olá, Kayky! Gostaria de um orçamento para ${service.shortTitle.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className="brutal-button min-h-12 bg-white text-black">Pedir orçamento <ArrowUpRight size={18} aria-hidden="true" /></Link>
-              <Link href="#exemplos" className="brutal-button min-h-12 border-white/40 text-white hover:bg-white/10">Ver trabalhos realizados</Link>
+        <section className="hero-surface overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
+          <div aria-hidden="true" className="hero-grid" />
+          <div className="section-shell relative grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end lg:gap-16">
+            <div>
+              <Link href="/#servicos" className="rise mb-10 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 text-sm text-white/80 transition-colors hover:border-white/40 hover:text-white" style={{ '--d': 0 } as React.CSSProperties}>
+                <ArrowLeft size={16} aria-hidden="true" /> Todos os serviços
+              </Link>
+              <p className="rise eyebrow mb-6 text-hero-accent" style={{ '--d': 1 } as React.CSSProperties}>{business.name} · Desenvolvimento para empresas</p>
+              <h1 className="rise mb-8 max-w-4xl text-[2.6rem] leading-[1] sm:text-6xl lg:text-[4.75rem]" style={{ '--d': 2 } as React.CSSProperties}>{service.title}</h1>
+              <p className="rise mb-9 max-w-2xl text-lg leading-8 text-white/80 sm:text-xl" style={{ '--d': 3 } as React.CSSProperties}>{service.summary}</p>
+              <div className="rise flex flex-col gap-3 sm:flex-row" style={{ '--d': 4 } as React.CSSProperties}>
+                <Link href={quoteHref} target="_blank" rel="noopener noreferrer" className="brutal-button btn-light group min-h-14 justify-between py-2 pl-7 pr-2.5 text-base">
+                  Pedir orçamento
+                  <span className="arrow-badge size-10 bg-[#440c38] text-white group-hover:rotate-45"><ArrowUpRight size={18} aria-hidden="true" /></span>
+                </Link>
+                <Link href="#exemplos" className="brutal-button btn-outline-light min-h-14 px-7 text-base">Ver trabalhos realizados</Link>
+              </div>
+              <p className="rise mt-7 font-mono text-xs leading-6 text-white/65" style={{ '--d': 5 } as React.CSSProperties}>Contrato e emissão de nota fiscal · CNPJ {business.cnpj}</p>
             </div>
-            <p className="mt-6 text-sm leading-6 text-white/75">Contrato e emissão de nota fiscal · CNPJ {business.cnpj}</p>
+
+            <aside aria-label="O que este serviço inclui" className="rise glass rounded-3xl p-6 sm:p-7" style={{ '--d': 4 } as React.CSSProperties}>
+              <div className="mb-5 flex items-center gap-4">
+                <p className="eyebrow text-white/70">O que inclui</p>
+                <span aria-hidden="true" className="ruler flex-1 text-white" />
+              </div>
+              <ul>
+                {service.deliverables.map(([title], index) => (
+                  <li key={title} className="flex items-baseline gap-4 border-t border-white/12 py-4 first:border-t-0 first:pt-0 last:pb-0">
+                    <span className="eyebrow text-hero-accent">0{index + 1}</span>
+                    <span className="font-serif text-xl font-medium tracking-tight">{title}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </section>
 
-        <section id="visao-geral" className="py-16 sm:py-24">
+        <section id="visao-geral" className="py-20 sm:py-28">
           <div className="section-shell">
-            <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:gap-16">
-              <h2 className="max-w-xl text-3xl sm:text-5xl">Uma solução pensada para a sua operação</h2>
-              <p className="text-lg leading-8 text-muted-foreground">{service.problem}</p>
-            </div>
-            <div className="grid gap-5 lg:grid-cols-3">
-              {service.deliverables.map(([title, description]) => (
-                <div key={title} className="brutal-panel p-7"><h3 className="mb-4 text-2xl">{title}</h3><p className="leading-7 text-muted-foreground">{description}</p></div>
+            <SectionHeading
+              index="01"
+              label="O serviço"
+              title="Uma solução pensada para a sua operação"
+              description={service.problem}
+            />
+            <RevealGroup className="grid gap-4 lg:grid-cols-3">
+              {service.deliverables.map(([title, description], index) => (
+                <RevealItem key={title} className="brutal-panel panel-hover flex flex-col p-7 sm:p-8">
+                  <span className="mb-12 font-serif text-5xl font-semibold tracking-[-0.03em] text-primary/20">0{index + 1}</span>
+                  <h3 className="mb-4 text-2xl sm:text-[1.7rem]">{title}</h3>
+                  <p className="leading-7 text-muted-foreground">{description}</p>
+                </RevealItem>
               ))}
-            </div>
+            </RevealGroup>
           </div>
         </section>
 
-        <section className="bg-surface py-16 sm:py-24">
-          <div className="section-shell grid gap-8 lg:grid-cols-2 lg:gap-16">
-            <div><p className="mb-4 text-sm text-primary">Da demanda ao contrato</p><h2 className="text-3xl sm:text-5xl">Como começa a contratação</h2></div>
-            <ol className="space-y-7">
-              <li><h3 className="mb-2 text-xl">01. Entendimento do objetivo</h3><p className="leading-7 text-muted-foreground">Você apresenta a necessidade, a rotina da empresa e as ferramentas que já utiliza.</p></li>
-              <li><h3 className="mb-2 text-xl">02. Escopo e proposta</h3><p className="leading-7 text-muted-foreground">Definimos entregas, prioridades, dependências, investimento e etapas do projeto.</p></li>
-              <li><h3 className="mb-2 text-xl">03. Formalização</h3><p className="leading-7 text-muted-foreground">A contratação é realizada por pessoa jurídica, com contrato de prestação de serviços e emissão de nota fiscal.</p></li>
-            </ol>
+        <section className="bg-surface py-20 sm:py-28">
+          <div className="section-shell">
+            <SectionHeading
+              index="02"
+              label="Da demanda ao contrato"
+              title="Como começa a contratação"
+            />
+            <RevealGroup className="grid gap-px overflow-hidden rounded-4xl border border-border bg-border lg:grid-cols-3">
+              {hiringSteps.map(([title, description], index) => (
+                <RevealItem key={title} className="bg-card p-7 sm:p-9">
+                  <div className="mb-10 flex items-center gap-4">
+                    <span className="grid size-12 place-items-center rounded-full bg-primary font-serif text-lg font-semibold text-primary-foreground">{index + 1}</span>
+                    <span aria-hidden="true" className="ruler flex-1 text-foreground" />
+                  </div>
+                  <h3 className="mb-3 text-2xl"><span className="sr-only">0{index + 1}. </span>{title}</h3>
+                  <p className="leading-7 text-muted-foreground">{description}</p>
+                </RevealItem>
+              ))}
+            </RevealGroup>
           </div>
         </section>
 
         <ServiceProjectExamples slug={service.slug} />
 
-        <section className="py-16 sm:py-24"><div className="section-shell max-w-4xl">
-          <h2 className="mb-6 text-3xl sm:text-5xl">Conheça {service.project}</h2>
-          <p className="mb-7 text-lg leading-8 text-muted-foreground">{service.projectDescription}</p>
-          <Link href={service.projectHref} className="inline-flex items-center gap-2 font-medium text-primary">Ver projeto <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <h2 id="duvidas" className="mb-8 mt-16 text-3xl sm:text-4xl">Dúvidas sobre o serviço</h2>
-          <div className="space-y-3">{service.questions.map(([question, answer]) => (
-            <details key={question} className="disclosure"><summary>{question}</summary><p className="px-4 pb-5 leading-7 text-muted-foreground">{answer}</p></details>
-          ))}</div>
-        </div></section>
+        <section className="py-20 sm:py-28">
+          <div className="section-shell">
+            <Reveal>
+              <Link href={service.projectHref} className="brutal-panel group grid gap-8 rounded-4xl p-7 hover:border-primary/30 hover:shadow-card-hover sm:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-12">
+                <div>
+                  <p className="eyebrow mb-6 text-secondary">Projeto relacionado</p>
+                  <h2 className="mb-5 text-3xl sm:text-5xl">Conheça {service.project}</h2>
+                  <p className="max-w-2xl text-lg leading-8 text-muted-foreground">{service.projectDescription}</p>
+                </div>
+                <span className="inline-flex items-center gap-3 font-medium text-primary">
+                  Ver projeto
+                  <span className="arrow-badge size-12 bg-primary text-primary-foreground group-hover:rotate-45"><ArrowUpRight size={20} aria-hidden="true" /></span>
+                </span>
+              </Link>
+            </Reveal>
+          </div>
+        </section>
 
-        <section id="orcamento" className="scroll-mt-24 bg-hero py-16 text-hero-foreground sm:py-24"><div className="section-shell">
-          <h2 className="mb-6 max-w-3xl text-3xl sm:text-5xl">Conte o que sua empresa precisa desenvolver</h2>
-          <p className="mb-8 max-w-2xl text-lg leading-8 text-white/80">Fale diretamente com Kayky Zioti para avaliar sua demanda e solicitar uma proposta. Contrato, emissão de nota fiscal e CNPJ {business.cnpj}.</p>
-          <Link href={whatsappHref(`Olá, Kayky! Gostaria de um orçamento para ${service.shortTitle.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className="brutal-button min-h-12 w-full bg-white text-black sm:w-auto">Pedir orçamento pelo WhatsApp <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          <p className="mt-4 max-w-2xl text-sm leading-6 text-white/80">Envie seu objetivo, uma breve descrição do projeto e o prazo desejado para começarmos a conversa.</p>
-          <Link href={`mailto:${business.email}`} className="mt-5 block w-fit text-sm text-white/80 underline underline-offset-4">Prefiro conversar por e-mail</Link>
-        </div></section>
+        <section id="duvidas" className="bg-surface py-20 sm:py-28">
+          <div className="section-shell grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <div className="mb-8 flex items-center gap-4">
+                <span className="eyebrow text-secondary">{examplesCount ? '04' : '03'}</span>
+                <span className="eyebrow text-muted-foreground">Perguntas frequentes</span>
+                <span aria-hidden="true" className="ruler flex-1 text-foreground" />
+              </div>
+              <h2 className="mb-6 text-4xl sm:text-5xl">Dúvidas sobre o serviço</h2>
+              <p className="max-w-md leading-7 text-muted-foreground">
+                Não encontrou a sua?{' '}
+                <Link href={quoteHref} target="_blank" rel="noopener noreferrer" className="font-medium text-primary underline underline-offset-4 hover:text-secondary">Pergunte pelo WhatsApp</Link>.
+              </p>
+            </Reveal>
+            <div className="space-y-3">
+              {service.questions.map(([question, answer]) => (
+                <details key={question} className="disclosure"><summary>{question}</summary><p className="px-5 pb-6 leading-7 text-muted-foreground sm:px-6">{answer}</p></details>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <nav aria-label="Outros serviços" className="section-shell py-12"><p className="mb-4 text-sm text-muted-foreground">Outros serviços para sua empresa</p><div className="flex flex-wrap gap-x-8 gap-y-4">{services.filter((item) => item.slug !== slug).map((item) => <Link key={item.slug} href={`/servicos/${item.slug}`} className="text-primary underline underline-offset-4">{item.shortTitle}</Link>)}</div></nav>
+        <section id="orcamento" className="py-12 sm:py-16">
+          <div className="section-shell">
+            <Reveal className="hero-surface overflow-hidden rounded-4xl px-6 py-14 sm:px-12 sm:py-20 lg:px-16">
+              <div aria-hidden="true" className="hero-grid" style={{ '--grid-x': '20%', '--grid-y': '20%' } as React.CSSProperties} />
+              <div className="relative">
+                <div className="mb-8 flex items-center gap-4">
+                  <span className="eyebrow text-hero-accent">Orçamento</span>
+                  <span aria-hidden="true" className="ruler flex-1 text-white" />
+                </div>
+                <h2 className="mb-7 max-w-4xl text-[2.4rem] sm:text-6xl">Conte o que sua empresa precisa desenvolver</h2>
+                <p className="mb-9 max-w-2xl text-lg leading-8 text-white/80">Fale diretamente com Kayky Zioti para avaliar sua demanda e solicitar uma proposta. Contrato, emissão de nota fiscal e CNPJ {business.cnpj}.</p>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <Link href={quoteHref} target="_blank" rel="noopener noreferrer" className="brutal-button btn-whatsapp group min-h-14 justify-between py-2 pl-6 pr-2.5 text-base">
+                    <span className="flex items-center gap-2.5"><WhatsappIcon className="size-6 shrink-0" />Pedir orçamento pelo WhatsApp</span>
+                    <span className="arrow-badge size-10 bg-whatsapp-foreground text-whatsapp group-hover:rotate-45"><ArrowUpRight size={18} aria-hidden="true" /></span>
+                  </Link>
+                  <Link href={`mailto:${business.email}`} className="brutal-button btn-outline-light min-h-14 text-base">Prefiro conversar por e-mail</Link>
+                </div>
+                <p className="mt-7 max-w-2xl text-sm leading-6 text-white/70">Envie seu objetivo, uma breve descrição do projeto e o prazo desejado para começarmos a conversa.</p>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        <nav aria-label="Outros serviços" className="section-shell pb-20 pt-10 sm:pb-28">
+          <div className="mb-2 flex items-center gap-4">
+            <p className="eyebrow text-muted-foreground">Outros serviços para sua empresa</p>
+            <span aria-hidden="true" className="ruler flex-1 text-foreground" />
+          </div>
+          <ul>
+            {services.filter((item) => item.slug !== slug).map((item) => (
+              <li key={item.slug} className="border-b border-border">
+                <Link href={`/servicos/${item.slug}`} className="group flex min-h-20 items-center justify-between gap-6 py-5 transition-[padding] duration-300 hover:pl-2">
+                  <span className="font-serif text-2xl font-medium tracking-tight transition-colors group-hover:text-primary sm:text-4xl">{item.shortTitle}</span>
+                  <span className="arrow-badge size-11 border border-border text-foreground group-hover:rotate-45 group-hover:border-transparent group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight size={18} aria-hidden="true" /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </main>
       <Footer />
       <WhatsappFloatingButton message={`Olá, Kayky! Gostaria de conversar sobre ${service.shortTitle.toLowerCase()}.`} />

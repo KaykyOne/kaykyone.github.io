@@ -1,132 +1,69 @@
-"use client"
-
-import { ArrowUpRight, Github, Linkedin, Mail, Sparkles, Star, ArrowDownIcon } from "lucide-react"
+import { ArrowDown, ArrowUpRight, Star } from "lucide-react"
 import Link from "next/link"
-import Image from "next/image"
-import { withBasePath } from "@/lib/base-path"
-import { business, whatsappHref } from "@/lib/site"
+import { whatsappHref } from "@/lib/site"
+import { reviews } from "@/lib/reviews"
+import { countryLabels } from "@/lib/clients"
+import { SplitWords } from "@/components/ui/split-words"
+import { Portrait } from "@/components/portfolio/portrait"
 
-const kicker = ["Software", "Automação e IA", "Design digital"]
+const stats = [
+  { value: "5,0", label: `${reviews.length} avaliações`, star: true },
+  { value: "+856", label: "usuários em produção" },
+  { value: String(Object.keys(countryLabels).length), label: "países atendidos" },
+]
 
 export function Hero() {
   return (
-    <>
-      <section className="relative overflow-hidden bg-hero pt-28 text-hero-foreground sm:pb-20 sm:pt-32 lg:flex min-h-[95vh] lg:items-center lg:pb-16">
-        <div className="section-shell relative z-10 w-full">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-            <div className="flex max-w-2xl flex-col items-start">
-              <div className="mb-6 flex flex-wrap items-center gap-2 sm:mb-8">
-                {kicker.map((label) => (
-                  <span
-                    key={label}
-                    className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-white/80"
-                  >
-                    {label}
-                  </span>
-                ))}
-              </div>
+    <section className="overflow-hidden">
+      <div className="section-shell grid min-h-[100svh] items-center gap-12 pb-16 pt-32 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16 lg:pb-20 lg:pt-28">
+        <div>
+          <p className="rise eyebrow mb-8 text-muted-foreground" style={{ "--d": 0 } as React.CSSProperties}>
+            Kayky Zioti <span aria-hidden="true">—</span> desenvolvedor full-stack
+          </p>
 
-              <h1 className="mb-6 max-w-xl text-[2.75rem] leading-[1] tracking-[-0.045em] text-balance sm:mb-8 sm:text-6xl lg:text-[4.5rem]">
-                Desenvolvimento de <span className="text-hero-accent">software</span> para empresas.
-              </h1>
+          <h1 className="mb-8 max-w-[14ch] text-[clamp(2.6rem,11vw,3.4rem)] leading-[0.98] sm:text-[5rem] xl:text-[6rem]">
+            <SplitWords parts={["Software", { text: "sob medida", className: "accent-serif text-secondary" }, "para empresas."]} start={1} />
+          </h1>
 
-              <p className="mb-6 max-w-xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
-                <span className="font-medium text-white">Kayky Zioti, desenvolvedor full-stack.</span>{" "}
-                Sistemas sob medida, sites profissionais e automação com IA para transformar sua operação em resultado.
-              </p>
+          <p className="rise mb-10 max-w-md text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8" style={{ "--d": 5 } as React.CSSProperties}>
+            Sistemas, sites e automação com IA. Atendimento direto, com contrato e nota fiscal.
+          </p>
 
-              <p className="mb-6 text-sm leading-6 text-white/85">Atendimento direto, contrato e nota fiscal. CNPJ {business.cnpj}.</p>
-
-              <div className="mb-6 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-                <Link
-                  href={whatsappHref()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="brutal-button min-h-12 justify-between bg-white px-5 py-3 text-black hover:bg-white/90"
-                >
-                  Pedir orçamento
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-black">
-                    <ArrowUpRight size={16} />
-                  </span>
-                </Link>
-                <Link
-                  href="#servicos"
-                  className="brutal-button min-h-12 border-white/40 bg-transparent px-6 py-3 text-white hover:bg-white/10"
-                >
-                  Explorar serviços
-                </Link>
-              </div>
-
-              <Link href="#projetos" className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm text-white/85 underline underline-offset-4 hover:text-white">Ver projetos realizados <ArrowUpRight size={16} aria-hidden="true" /></Link>
-              <div className="flex items-center gap-3">
-                <Link
-                  href="https://github.com/kaykyone"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-300 hover:bg-white/20"
-                  aria-label="GitHub"
-                >
-                  <Github size={18} />
-                </Link>
-                <Link
-                  href="https://linkedin.com/in/kaykyzioti"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-300 hover:bg-white/20"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={18} />
-                </Link>
-                <Link
-                  href="mailto:kaykyzioti@gmail.com"
-                  className="grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-300 hover:bg-white/20"
-                  aria-label="E-mail"
-                >
-                  <Mail size={18} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="hidden lg:block" />
+          <div className="rise flex flex-wrap items-center gap-x-7 gap-y-4" style={{ "--d": 6 } as React.CSSProperties}>
+            <Link
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="brutal-button btn-primary group min-h-14 py-2 pl-7 pr-2.5 text-base"
+            >
+              Pedir orçamento
+              <span className="arrow-badge size-10 bg-primary-foreground/15 group-hover:rotate-45">
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </span>
+            </Link>
+            <Link href="#projetos" className="link-underline group inline-flex min-h-11 items-center gap-2 text-sm font-medium">
+              Ver projetos
+              <ArrowDown size={15} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-y-0.5" />
+            </Link>
           </div>
+
+          <dl className="rise mt-14 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-7 sm:mt-20" style={{ "--d": 7 } as React.CSSProperties}>
+            {stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col">
+                <dt className="order-2 text-xs text-muted-foreground">{stat.label}</dt>
+                <dd className="flex items-center gap-1.5 font-serif text-3xl font-semibold tracking-[-0.03em]">
+                  {stat.value}
+                  {stat.star && <Star size={16} fill="currentColor" strokeWidth={0} aria-hidden="true" className="text-secondary" />}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[52%] lg:block">
-          <div className="absolute bottom-[12%] left-1/2 h-[70%] w-[70%] -translate-x-1/2 rounded-full bg-secondary/25 blur-[100px]" />
-          <Image
-            src={withBasePath("/kaykyzioti.png")}
-            alt="Kayky Zioti, desenvolvedor full-stack especialista em software, Next.js e automação com IA"
-            fill
-            priority
-            className="object-contain object-bottom"
-          />
-
-          <div className="absolute left-50 top-60 z-20 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-float">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-              <Sparkles size={16} />
-            </span>
-            <div className="leading-tight">
-              <p className="font-serif text-lg text-primary">+856</p>
-              <p className="text-[0.7rem] text-black">usuários em produção</p>
-            </div>
-          </div>
-
-          <div className="absolute right-20 bottom-24 z-20 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-float sm:bottom-28">
-            <div className="leading-tight">
-              <div className="mb-1 flex text-primary">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={14} fill="currentColor" strokeWidth={0} />
-                ))}
-              </div>
-              <p className="text-[0.7rem] text-black">avaliações no 99Freelas</p>
-            </div>
-          </div>
+        <div className="rise hidden lg:block" style={{ "--d": 3 } as React.CSSProperties}>
+          <Portrait priority sizes="(min-width: 1024px) 36vw, 0px" />
         </div>
-      </section>
-      <section className="h-[5vh] bg-[#25D366] relative overflow-hidden flex justify-center items-center text-black font-bold uppercase animate-pulse">
-        Role para baixo <ArrowDownIcon size={16} aria-hidden="true" className="ml-2 animate-bounce" />
-      </section>
-    </>
-
+      </div>
+    </section>
   )
 }

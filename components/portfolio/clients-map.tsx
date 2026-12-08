@@ -6,28 +6,10 @@ import { cn } from "@/lib/utils"
 import worldGeo from "@/lib/geo/world-countries-110m.json"
 import brazilGeo from "@/lib/geo/brazil-states-topo.json"
 import { Reveal } from "@/components/ui/reveal"
+import { SectionHeading } from "@/components/portfolio/section-heading"
+import { countryLabels, stateLabels } from "@/lib/clients"
 
 type MapView = "world" | "brazil"
-
-const countryLabels: Record<string, string> = {
-  Portugal: "Portugal",
-  Spain: "Espanha",
-  Georgia: "Geórgia",
-  Brazil: "Brasil",
-  "United Kingdom": "Reino Unido",
-}
-
-const stateLabels: Record<string, string> = {
-  SP: "São Paulo",
-  MS: "Mato Grosso do Sul",
-  PA: "Pará",
-  RJ: "Rio de Janeiro",
-  PR: "Paraná",
-  MT: "Mato Grosso",
-  PI: "Piauí",
-  CE: "Ceará",
-  MA: "Maranhão",
-}
 
 const geographyStyle = (isActive: boolean) => ({
   default: {
@@ -57,41 +39,44 @@ export function ClientsMap() {
   const legend = view === "world" ? Object.values(countryLabels) : Object.values(stateLabels)
 
   return (
-    <section id="clientes" className="bg-surface py-24 sm:py-32">
+    <section id="clientes" className="py-24 sm:py-32">
       <div className="section-shell">
-        <Reveal className="section-heading">
-          <span className="section-index">Atendimento remoto</span>
-          <h2 className="text-4xl sm:text-6xl">Clientes pelo mundo</h2>
-        </Reveal>
+        <SectionHeading
+          index="07"
+          label="Atendimento remoto"
+          title={<>Clientes pelo <span className="accent-serif text-secondary">mundo</span></>}
+          description="Atendo clientes remotamente em diferentes países e estados, entregando o mesmo nível de qualidade e proximidade de um projeto local."
+          aside={
+            <dl className="flex gap-10">
+              <div className="flex flex-col">
+                <dt className="order-2 text-xs text-muted-foreground">Países atendidos</dt>
+                <dd className="font-serif text-4xl font-semibold tracking-[-0.03em] text-primary">
+                  {String(Object.keys(countryLabels).length).padStart(2, "0")}
+                </dd>
+              </div>
+              <div className="flex flex-col">
+                <dt className="order-2 text-xs text-muted-foreground">Estados no Brasil</dt>
+                <dd className="font-serif text-4xl font-semibold tracking-[-0.03em] text-primary">
+                  {String(Object.keys(stateLabels).length).padStart(2, "0")}
+                </dd>
+              </div>
+            </dl>
+          }
+        />
 
-        <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-xl leading-7 text-muted-foreground">
-            Atendo clientes remotamente em diferentes países e estados, entregando o mesmo nível de qualidade e
-            proximidade de um projeto local.
-          </p>
-          <div className="flex gap-6">
-            <div>
-              <p className="font-serif text-3xl text-primary">{Object.keys(countryLabels).length}</p>
-              <p className="text-xs text-muted-foreground">Países atendidos</p>
-            </div>
-            <div>
-              <p className="font-serif text-3xl text-primary">{Object.keys(stateLabels).length}</p>
-              <p className="text-xs text-muted-foreground">Estados no Brasil</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-          <div className="brutal-panel flex flex-col gap-6 p-5">
-            <div className="flex gap-2 overflow-x-auto rounded-lg bg-muted p-1 lg:flex-col">
+        <Reveal className="brutal-panel grid overflow-hidden rounded-4xl lg:grid-cols-[320px_1fr]">
+          <div className="flex flex-col gap-8 border-b border-border p-6 sm:p-8 lg:border-b-0 lg:border-r">
+            <div role="group" aria-label="Região do mapa" className="flex gap-1 rounded-full bg-muted p-1">
               {(["world", "brazil"] as const).map((key) => (
                 <button
                   key={key}
+                  type="button"
+                  aria-pressed={view === key}
                   onClick={() => {
                     setView(key)
                     setHovered(null)
                   }}
-                  className={cn("tab-pill", view === key ? "tab-pill-active" : "tab-pill-idle")}
+                  className={cn("tab-pill flex-1 text-center", view === key ? "tab-pill-active" : "tab-pill-idle")}
                 >
                   {key === "world" ? "Mundo" : "Brasil"}
                 </button>
@@ -99,20 +84,27 @@ export function ClientsMap() {
             </div>
 
             <div>
-              <p className="mb-3 text-xs font-medium text-muted-foreground">
+              <p className="eyebrow mb-4 text-muted-foreground">
                 {view === "world" ? "Países atendidos" : "Estados atendidos"}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-border">
                 {legend.map((name) => (
-                  <span key={name} className="brutal-tag text-primary">
+                  <li
+                    key={name}
+                    className={cn(
+                      "flex items-center gap-3 rounded-full border border-border px-3 py-1 text-sm transition-colors lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-0 lg:py-2.5",
+                      hovered === name ? "text-primary" : "text-foreground/80"
+                    )}
+                  >
+                    <span className={cn("size-1.5 rounded-full transition-colors", hovered === name ? "bg-secondary" : "bg-primary")} />
                     {name}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
 
-          <div className="brutal-panel relative px-4 py-6 sm:px-6 sm:py-8">
+          <div className="paper-grid relative px-4 py-8 sm:px-8 sm:py-10">
             <div className="pointer-events-none absolute left-4 top-4 z-10 min-h-8 sm:left-6 sm:top-6">
               {hovered && (
                 <span className="inline-flex rounded-full bg-foreground px-3 py-1.5 text-xs font-medium text-background">
@@ -124,9 +116,9 @@ export function ClientsMap() {
             {view === "world" ? (
               <ComposableMap
                 projection="geoEqualEarth"
-                projectionConfig={{ scale: 145 }}
+                projectionConfig={{ scale: 165 }}
                 width={800}
-                height={520}
+                height={440}
                 className="h-auto w-full"
               >
                 <Geographies geography={worldGeo}>
@@ -175,7 +167,7 @@ export function ClientsMap() {
               </ComposableMap>
             )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

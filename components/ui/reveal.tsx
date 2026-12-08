@@ -4,7 +4,7 @@ import { motion, useReducedMotion, type MotionProps, type Variants } from "motio
 
 import { cn } from "@/lib/utils"
 
-const EASE = [0.22, 1, 0.36, 1] as const
+const EASE = [0.2, 0.72, 0.25, 1] as const
 
 interface RevealProps extends Omit<React.HTMLAttributes<HTMLDivElement>, keyof MotionProps> {
   children: React.ReactNode
@@ -13,7 +13,7 @@ interface RevealProps extends Omit<React.HTMLAttributes<HTMLDivElement>, keyof M
   duration?: number
 }
 
-export function Reveal({ children, className, delay = 0, y = 24, duration = 0.6, ...props }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 16, duration = 0.5, ...props }: RevealProps) {
   const reduceMotion = useReducedMotion()
 
   if (reduceMotion) {
@@ -29,7 +29,7 @@ export function Reveal({ children, className, delay = 0, y = 24, duration = 0.6,
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, amount: 0.15, margin: "0px 0px -8% 0px" }}
       transition={{ duration, delay, ease: EASE }}
       {...props}
     >
@@ -39,8 +39,8 @@ export function Reveal({ children, className, delay = 0, y = 24, duration = 0.6,
 }
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE } },
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
 }
 
 interface RevealGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, keyof MotionProps> {
@@ -63,7 +63,7 @@ export function RevealGroup({ children, className, delay = 0, ref, ...props }: R
   const groupVariants: Variants = {
     hidden: {},
     show: {
-      transition: { staggerChildren: 0.08, delayChildren: delay },
+      transition: { staggerChildren: 0.05, delayChildren: delay },
     },
   }
 
@@ -73,7 +73,7 @@ export function RevealGroup({ children, className, delay = 0, ref, ...props }: R
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.2, margin: "0px 0px -12% 0px" }}
+      viewport={{ once: true, amount: 0.15, margin: "0px 0px -8% 0px" }}
       variants={groupVariants}
       {...props}
     >
