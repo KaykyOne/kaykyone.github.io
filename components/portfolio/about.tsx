@@ -29,7 +29,7 @@ export function About() {
         <div>
           <Reveal>
             <p className="eyebrow mb-5 text-muted-foreground">
-              <span className="text-secondary">04</span> <span aria-hidden="true">—</span> Sobre
+              <span className="text-secondary">05</span> <span aria-hidden="true">—</span> Sobre
             </p>
             <h2 className="mb-10 max-w-xl text-[2.4rem] sm:text-6xl lg:text-[4rem]">
               Prazer, <span className="accent-serif text-secondary">Kayky.</span>

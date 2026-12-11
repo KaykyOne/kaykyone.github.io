@@ -10,7 +10,7 @@ export function Contact() {
       <div className="section-shell">
         <Reveal className="text-center">
           <p className="eyebrow mb-8 text-muted-foreground">
-            <span className="text-secondary">05</span> <span aria-hidden="true">—</span> Contato
+            <span className="text-secondary">06</span> <span aria-hidden="true">—</span> Contato
           </p>
           <h2 className="mx-auto mb-8 max-w-4xl text-[2.8rem] sm:text-7xl lg:text-[6rem]">
             Vamos <span className="accent-serif text-secondary">conversar?</span>

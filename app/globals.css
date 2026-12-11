@@ -482,6 +482,55 @@
   }
 }
 
+/* ---------- Clients globe ---------- */
+
+/* Labels pinned to globe markers through CSS anchor positioning (cobe exposes --cobe-{id}).
+   Browsers without anchor positioning simply show the globe without labels. */
+.globe-label {
+  display: none;
+}
+
+@supports (anchor-name: --a) {
+  .globe-label {
+    display: block;
+    position: absolute;
+    bottom: anchor(top);
+    left: anchor(center);
+    translate: -50% -8px;
+    pointer-events: none;
+    white-space: nowrap;
+    border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--foreground);
+    box-shadow: var(--shadow-soft);
+    transition: opacity 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .globe-label[data-side="left"] {
+    bottom: auto;
+    left: auto;
+    top: anchor(center);
+    right: anchor(left);
+    translate: -8px -50%;
+  }
+
+  .globe-label[data-side="bottom"] {
+    bottom: auto;
+    top: anchor(bottom);
+    translate: -50% 8px;
+  }
+
+  .globe-label[data-focus="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
 /* ---------- Disclosure (FAQ) ---------- */
 
 details.disclosure {

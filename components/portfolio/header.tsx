@@ -14,6 +14,7 @@ const homeNavigation = [
   { label: 'Projetos', href: '/#projetos' },
   { label: 'Serviços', href: '/#servicos' },
   { label: 'Avaliações', href: '/#avaliacoes' },
+  { label: 'Clientes', href: '/#clientes' },
   { label: 'Sobre', href: '/#sobre' },
   { label: 'Contato', href: '/#contato' },
 ]
